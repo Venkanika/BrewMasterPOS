@@ -1,3 +1,9 @@
+import java.io.FileNotFoundException;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.PrintWriter;
+import java.util.Date;
+
 public class ReceiptManager {
     public static void printReceipt(String name, boolean isMember, String[] items, double[]prices, int[] cart){
         double rawSubtotal = 0.0;
@@ -48,5 +54,41 @@ public class ReceiptManager {
         System.out.println("==================================================");
             System.out.println("Thank you, " + name + "! Enjoy your drinks!");
         System.out.println("==================================================");
+
+        // File I/O Implementation
+        saveOrderToFile(name,isMember,items,prices,cart,rawSubtotal,discount,tax,grandTotal);
+    }
+        // Append the transaction details to order.txt
+    private static void saveOrderToFile(String name, boolean isMember, String[] items, double[]prices,int[]cart,
+                                        double subtotal,double discount,double tax,double grandTotal){
+        try(PrintWriter writer = (new PrintWriter(new FileWriter("orders.txt",true)))){
+            writer.println("======================================================");
+            writer.println("TRANSACTION RECORD - " + new Date());
+            writer.println("Customer: " + name + "|Status: " + (isMember ? "Member" : "Guest"));
+            writer.println("======================================================");
+
+            for(int i=0; i < cart.length; i++){
+                if(cart[i]>0){
+                    writer.printf("%-20s x %d = $%.2f%n", items[i], cart[i], (cart[i] * prices[i]));
+                }
+            }
+            writer.println("======================================================");
+            writer.printf("Subtotal: $%.2f%n", subtotal);
+            if(isMember){
+                writer.printf("Member Discount (15%% OFF): -$%.2f%n", discount);
+            }
+            writer.printf("Sales Tax (8%%): $%.2f%n", tax);
+            writer.printf("Grand Total: $%.2f%n", grandTotal);
+            writer.println("======================================================");
+
+            System.out.println("System Notification: Order saved successfully to orders.txt");
+
+        }
+        catch(IOException e){
+            System.out.println("Could not save order to file." + e.getMessage());
+        }
+        catch (Exception e) {
+            System.out.println("An error occurred while saving the order." + e.getMessage());
+        }
     }
 }
