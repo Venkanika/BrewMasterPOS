@@ -1,0 +1,139 @@
+
+# ==========================================
+# BREWMASTER POS - DRINK DATABASE
+# Format: Name,Price,Category,Type
+# Type: Regular or Seasonal
+# ==========================================
+
+# ==========================================
+# REGULAR MENU
+# ==========================================
+
+Espresso,3.00,Coffee,Regular
+Americano,3.50,Coffee,Regular
+Cappuccino,4.00,Coffee,Regular
+Latte,4.00,Coffee,Regular
+Mocha,4.50,Coffee,Regular
+Iced Latte,4.50,Iced Coffee,Regular
+Iced Americano,3.50,Iced Coffee,Regular
+Caramel Macchiato,5.00,Iced Coffee,Regular
+Matcha Latte,4.50,Matcha,Regular
+Coconut Matcha,5.00,Matcha,Regular
+Passion Tea,3.50,Tea,Regular
+Peach Tea,3.50,Tea,Regular
+
+
+# ==========================================
+# SEASONAL MENU
+# ==========================================
+
+# HALLOWEEN COLLECTION
+
+Pumpkin Spice Latte,5.50,Coffee,Seasonal
+Black Sesame Latte,5.00,Coffee,Seasonal
+Purple Sweet Potato Latte,5.00,Coffee,Seasonal
+Dark Chocolate Frappe,5.50,Blended,Seasonal
+Caramel Apple Tea,4.50,Tea,Seasonal
+Blood Orange Soda,4.50,Soda,Seasonal
+Black Cocoa Milk,4.50,Milk,Seasonal
+Witch's Matcha Latte,5.50,Matcha,Seasonal
+Purple Yam Frappe,5.50,Blended,Seasonal
+Spiced Pumpkin Milk Tea,4.75,Tea,Seasonal
+
+
+# CHRISTMAS COLLECTION
+
+Peppermint Mocha,5.50,Coffee,Seasonal
+Gingerbread Latte,5.50,Coffee,Seasonal
+Toasted Marshmallow Cocoa,5.00,Chocolate,Seasonal
+Cinnamon Dolce Latte,5.50,Coffee,Seasonal
+White Chocolate Mocha,5.50,Coffee,Seasonal
+Caramel Brulee Latte,5.75,Coffee,Seasonal
+Cranberry Iced Tea,4.50,Tea,Seasonal
+Vanilla Snow Frappe,5.50,Blended,Seasonal
+Red Velvet Latte,5.50,Coffee,Seasonal
+Christmas Cookie Milkshake,5.75,Blended,Seasonal
+
+
+# VALENTINE'S DAY COLLECTION
+
+Strawberry Rose Latte,5.50,Coffee,Seasonal
+Rose Milk Tea,4.50,Tea,Seasonal
+Chocolate Strawberry Frappe,5.50,Blended,Seasonal
+Raspberry White Chocolate Latte,5.75,Coffee,Seasonal
+Strawberry Matcha Latte,5.50,Matcha,Seasonal
+Cherry Blossom Milk Tea,4.75,Tea,Seasonal
+Pink Velvet Frappe,5.50,Blended,Seasonal
+Rose Vanilla Cold Brew,5.50,Coffee,Seasonal
+Strawberry Cream Milk,4.75,Milk,Seasonal
+Red Velvet Hot Chocolate,5.00,Chocolate,Seasonal
+
+
+# KHMER NEW YEAR - APRIL
+
+Mango Sticky Rice Frappe,5.50,Blended,Seasonal
+Coconut Pandan Latte,5.00,Coffee,Seasonal
+Palm Sugar Iced Coffee,4.50,Coffee,Seasonal
+Mango Coconut Smoothie,5.00,Blended,Seasonal
+Pandan Milk Tea,4.50,Tea,Seasonal
+Young Coconut Coffee,5.00,Coffee,Seasonal
+Tamarind Honey Tea,4.50,Tea,Seasonal
+Watermelon Lime Cooler,4.50,Soda,Seasonal
+Passion Fruit Coconut Soda,4.75,Soda,Seasonal
+Thai Tea Coconut Frappe,5.00,Blended,Seasonal
+
+
+# PCHUM BEN COLLECTION
+
+Black Sesame Milk,4.50,Milk,Seasonal
+Coconut Pumpkin Latte,5.00,Coffee,Seasonal
+Warm Taro Milk,4.50,Milk,Seasonal
+Honey Ginger Tea,4.00,Tea,Seasonal
+Pandan Coconut Milk,4.50,Milk,Seasonal
+Sweet Corn Milk Frappe,4.75,Blended,Seasonal
+Roasted Rice Milk Tea,4.50,Tea,Seasonal
+Purple Yam Coconut Latte,5.00,Coffee,Seasonal
+Cinnamon Honey Latte,5.00,Coffee,Seasonal
+Ginger Brown Sugar Milk,4.50,Milk,Seasonal
+
+
+# WATER FESTIVAL - BON OM TOUK
+
+Blue Butterfly Pea Lemon Tea,4.50,Tea,Seasonal
+Watermelon Mint Cooler,4.50,Tea,Seasonal
+Mango Passion Fruit Soda,4.75,Soda,Seasonal
+Lychee Sparkling Soda,4.50,Soda,Seasonal
+Pineapple Coconut Frappe,5.00,Blended,Seasonal
+Dragon Fruit Smoothie,5.00,Blended,Seasonal
+Green Apple Soda,4.50,Soda,Seasonal
+Lime Mint Iced Tea,4.00,Tea,Seasonal
+Tropical Peach Cooler,4.50,Tea,Seasonal
+Guava Honey Soda,4.50,Soda,Seasonal
+
+
+# CHINESE NEW YEAR COLLECTION
+
+Mandarin Orange Tea,4.50,Tea,Seasonal
+Red Bean Milk Tea,4.50,Tea,Seasonal
+Lychee Rose Latte,5.00,Coffee,Seasonal
+Tangerine Sparkling Soda,4.50,Soda,Seasonal
+Red Velvet Matcha,5.50,Matcha,Seasonal
+Longan Honey Tea,4.50,Tea,Seasonal
+Peach Blossom Milk Tea,4.75,Tea,Seasonal
+Black Sugar Boba Milk,4.75,Milk,Seasonal
+Dragon Fruit Lemonade,4.50,Soda,Seasonal
+Golden Mango Frappe,5.25,Blended,Seasonal
+
+
+# CAMBODIA RAINY SEASON COLLECTION
+
+Honey Ginger Tea,4.00,Tea,Seasonal
+Warm Taro Milk,4.50,Milk,Seasonal
+Cinnamon Latte,5.00,Coffee,Seasonal
+Hot Chocolate Hazelnut,5.00,Chocolate,Seasonal
+Brown Sugar Milk Tea,4.50,Tea,Seasonal
+Vanilla Cinnamon Mocha,5.50,Coffee,Seasonal
+Caramel Honey Latte,5.00,Coffee,Seasonal
+Warm Pandan Coconut Milk,4.50,Milk,Seasonal
+Ginger Lemon Honey Tea,4.25,Tea,Seasonal
+Roasted Hazelnut Cocoa,5.00,Chocolate,Seasonal
