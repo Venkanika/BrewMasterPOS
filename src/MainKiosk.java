@@ -1,4 +1,5 @@
 import java.util.Scanner;
+import java.io.IOException;
 public class MainKiosk {
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
@@ -23,10 +24,15 @@ public class MainKiosk {
         int authChoice = LoginManager.showLoginMenu(input);
 
         if (authChoice == 1) {
-            int idx = LoginManager.checkLogin(input, memberIDs, memberCount);
-            if (idx != -1) {
-                currentName = memberNames[idx];
-                isMember = true;
+            try {
+                int memberID = LoginManager.checkLogin(input);
+
+                if (memberID != -1) {
+                    isMember = true;
+                }
+
+            } catch (IOException e) {
+                System.out.println("Error reading members.txt: " + e.getMessage());
             }
         } else if (authChoice == 2) {
             currentName = RegistrationManager.register(input, memberIDs, memberNames, memberCount);

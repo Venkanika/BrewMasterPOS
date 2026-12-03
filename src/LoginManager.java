@@ -1,4 +1,7 @@
 import java.util.Scanner;
+import java.io.File;
+import java.io.IOException;
+
 public class LoginManager {
 //    Display the welcome menu
     public static int showLoginMenu(Scanner input) {
@@ -19,20 +22,34 @@ public class LoginManager {
 
         return choice;
     }
-    public static int checkLogin(Scanner input, int[] memberIDs, int memberCount) {
+    public static int checkLogin(Scanner input) throws IOException {
         System.out.print("Enter your 4-digit Member ID: ");
         int enteredID = input.nextInt();
 
-//        Search for member IDs
-        for (int i = 0; i < memberCount; i++) {
-            if (memberIDs[i] == enteredID) {
-                System.out.println("Login Successful!");
-                System.out.println("Welcome back, Member " + enteredID + "!");
-                return i;
+//      Open members.txt
+        File file = new File("members.txt");
+        Scanner fileReader = new Scanner(file);
+
+//        Search for the member ID
+        while (fileReader.hasNextLine()) {
+
+            String line = fileReader.nextLine();
+            String[] memberData = line.split(",");
+
+            int storedID = Integer.parseInt(memberData[0].trim());
+            String storedName = memberData[1].trim();
+
+            if (storedID == enteredID) {
+                System.out.println("Login successful!");
+                System.out.println("Welcome back, member " + enteredID + "!");
+
+                fileReader.close();
+                return storedID;
             }
         }
-//        If the ID is not found
-        System.out.println("Invalid Member ID. Login failed");
+//        If member ID is not found
+        fileReader.close();
+        System.out.println("Invalid member ID. Login failed!");
         return -1;
     }
 }
