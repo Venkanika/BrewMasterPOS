@@ -42,15 +42,15 @@ public class MainKiosk {
 
             memberCount = RegistrationManager.register(
                 input, memberIDs, memberNames, memberCount
-    );    
+            );    
 
-    if (memberCount > oldCount) {
-        customerName = memberNames[memberCount - 1];
-        isMember = true;
-    } else {
-        customerName = "Guest";
-        isMember = false;
-    }
+            if (memberCount > oldCount) {
+                customerName = memberNames[memberCount - 1];
+                isMember = true;
+            } else {
+                customerName = "Guest";
+                isMember = false;
+            }
         } else if (authChoice == 3) {
             customerName = "Guest";
             isMember = false;
