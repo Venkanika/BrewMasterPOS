@@ -31,7 +31,7 @@ public class RegistrationManager {
             }
         }
         // Save member information to CSV file
-        File file = new File("member.txt");
+        File file = new File("member.csv");
 
         try {
             boolean writeHeader = !file.exists() || file.length() == 0;
