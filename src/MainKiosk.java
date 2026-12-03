@@ -38,11 +38,11 @@ public class MainKiosk {
         } else if (authChoice == 2) {
              input.nextLine();
 
-    int oldCount = memberCount;
+            int oldCount = memberCount;
 
-    memberCount = RegistrationManager.register(
-        input, memberIDs, memberNames, memberCount
-    );
+            memberCount = RegistrationManager.register(
+                input, memberIDs, memberNames, memberCount
+    );    
 
     if (memberCount > oldCount) {
         customerName = memberNames[memberCount - 1];
