@@ -1,4 +1,9 @@
 import java.util.Scanner;
+import java.io.File;
+import java.io.FileWriter;
+import java.io.PrintWriter;
+import java.io.IOException;
+
 public class RegistrationManager {
     public static int register( Scanner input, int[] memberIDs, String[] memberNames, int memberCount) {
 
@@ -25,26 +30,46 @@ public class RegistrationManager {
                 newID = memberIDs[i] + 1;
             }
         }
+        // Save member information to CSV file
+        File file = new File("member.txt");
 
-        // Save member information
-        memberIDs[memberCount] = newID;
-        memberNames[memberCount] = name;
+        try {
+            boolean writeHeader = !file.exists() || file.length() == 0;
 
-        memberCount++;
+            PrintWriter writer = new PrintWriter(
+                    new FileWriter(file, true)
+            );
 
+            if (writeHeader) {
+                writer.println("memberID, memberName");
+            }
 
-        System.out.println("--------------------------------------");
-        System.out.println("SUCCESS: Account created for " + name + "!");
-        System.out.println("Your assigned 4-Digit Member ID is: " + newID);
-        System.out.println("Please remember this Id for future visits! ");
+            writer.println(newID + "," + name);
+            writer.close();
 
-        System.out.println(
-                "[Member Status Verified: " + "15% Discount Activated]");
-        System.out.println("Press Enter to proceed to ordering...");
+            // Save member information in arrays
+            memberIDs[memberCount] = newID;
+            memberNames[memberCount] = name;
 
-        input.nextLine();
+            System.out.println("--------------------------------------");
+            System.out.println("SUCCESS: Account created for " + name);
+            System.out.println("Your assigned 4-Digit Member ID is: " + newID);
+            System.out.println("Please remember this Id for future visits! ");
 
-        return memberCount;
+            System.out.println(
+                    "[Member Status Verified: " + "15% Discount Activated]");
+            System.out.println("--------------------------------------");
+            System.out.println("Press Enter to proceed to ordering...");
+
+            // update member count
+            memberCount++;
+
+            return memberCount;
+        } catch (IOException e) {
+            System.out.println("Error saving member information.");
+            System.out.println(e.getMessage());
+            return memberCount;
         }
+
     }
 }
