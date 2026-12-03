@@ -2,31 +2,23 @@ import java.util.Scanner;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
-
 public class CategoryManager {
-
     // Load regular drinks from menu.txt
     public static void loadMenu(ArrayList<String> items,
                                 ArrayList<Double> prices) {
-
         try {
             Scanner file = new Scanner(new File("menu.txt"));
-
             while (file.hasNextLine()) {
                 String line = file.nextLine().trim();
-
                 // Skip empty lines and comments
                 if (line.isEmpty() || line.startsWith("#")) {
                     continue;
                 }
-
                 String[] data = line.split(",");
-
                 // Check if the line has all required information
                 if (data.length < 4) {
                     continue;
                 }
-
                 String name = data[0].trim();
                 double price;
                 String type = data[3].trim();
@@ -36,14 +28,12 @@ public class CategoryManager {
                 } catch (NumberFormatException e) {
                     continue;
                 }
-
                 // Only add regular drinks to the menu
                 if (type.equalsIgnoreCase("Regular")) {
                     items.add(name);
                     prices.add(price);
                 }
             }
-
             file.close();
 
             System.out.println("Menu loaded successfully!");
@@ -52,8 +42,6 @@ public class CategoryManager {
             System.out.println("Error reading menu.txt: " + e.getMessage());
         }
     }
-
-
     // Display drinks and allow customers to add items to cart
     public static void browse(Scanner input, String[] items,
                               double[] prices, int[] cart) {
@@ -72,7 +60,6 @@ public class CategoryManager {
                         prices[i]
                 );
             }
-
             System.out.print("Select drink (1-" + items.length + "): ");
             int item = input.nextInt();
 
@@ -80,15 +67,12 @@ public class CategoryManager {
                 System.out.println("Invalid drink number!");
                 continue;
             }
-
             System.out.print("Enter quantity: ");
             int quantity = input.nextInt();
-
             if (quantity <= 0) {
                 System.out.println("Quantity must be greater than zero.");
                 continue;
             }
-
             if (cart == null
                     || cart.length < items.length
                     || prices.length < items.length) {
@@ -98,7 +82,6 @@ public class CategoryManager {
                 );
                 return;
             }
-
             int cartIndex = item - 1;
             cart[cartIndex] += quantity;
 
@@ -106,10 +89,8 @@ public class CategoryManager {
                     "Added to cart: "
                             + quantity + " x " + items[cartIndex]
             );
-
             System.out.print("Add another item? (1 = Yes, 0 = No): ");
             int choice = input.nextInt();
-
             if (choice == 1) {
                 addAnother = true;
             } else if (choice == 0) {
