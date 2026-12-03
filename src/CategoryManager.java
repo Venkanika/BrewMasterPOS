@@ -7,7 +7,7 @@ public class CategoryManager {
     public static void loadMenu(ArrayList<String> items,
                                 ArrayList<Double> prices) {
         try {
-            Scanner file = new Scanner(new File("menu.txt"));
+            Scanner file = new Scanner(new File("menu.csv"));
             while (file.hasNextLine()) {
                 String line = file.nextLine().trim();
                 // Skip empty lines and comments
